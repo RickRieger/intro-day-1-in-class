@@ -39,8 +39,7 @@ const returnArray = function (arg1) {
 };
 
 const returnFirstIndex = function (arg1) {
-  const theArray = [1,2,3];
-  return theArray[0];
+  return arg1[0];
 };
 
 const returnSecondIndex = function (arg1) {
@@ -52,7 +51,11 @@ const returnArrayLength = function (arg1) {
 };
 
 const arraySum = function (arg1) {
-  return arg1[0] + arg1[1] + arg1[2];
+  let total = 0;
+  for (const number of arg1) {
+    total += number;
+  }
+  return total;
 };
 
 const arraySubtraction = function (arg1) {
@@ -64,14 +67,21 @@ const arraySubtraction = function (arg1) {
 };
 
 const multiplicationArray = function (arg1) {
-  return arg1[0] * arg1[1] * arg1[2];
+  let product = 1;
+  for (const number of arg1) {
+    product *= number;
+  }
+  return product;
 };
 
+// Divide the first number by each of the others in turn, then round to
+// three decimal places (toFixed gives a string, so Number turns it back)
 const divisionArray = function (arg1) {
-  let answer = arg1[0]/arg1[1]/arg1[2];
-  answer = answer.toFixed(3);
-   answer = Number(answer);
-  return answer;
+  let answer = arg1[0];
+  for (const number of arg1.slice(1)) {
+    answer /= number;
+  }
+  return Number(answer.toFixed(3));
 };
 
 const oddArray = function (arg1) {
