@@ -19,7 +19,7 @@ const returnAbcString = function (value) {
 };
 
 const returnSumOfTen = function (arg1, arg2) {
-  return arg1 +arg2;
+  return arg1 + arg2;
 };
 
 const subtraction = function (arg1, arg2) {
@@ -31,7 +31,7 @@ const multiplication = function (arg1, arg2) {
 };
 
 const division = function (arg1, arg2) {
-  return arg1/arg2;
+  return arg1 / arg2;
 };
 
 const returnArray = function (arg1) {
@@ -84,35 +84,34 @@ const divisionArray = function (arg1) {
   return Number(answer.toFixed(3));
 };
 
+// % 2 is the remainder after dividing by 2: 0 for even numbers.
+// (For negative odd numbers it is -1, so "!== 0" is safer than "=== 1".)
 const oddArray = function (arg1) {
-let newArray = [];
-for (const arg of arg1){
-  if (arg %2 !== 0){
-    newArray.push(arg);
+  const odds = [];
+  for (const number of arg1) {
+    if (number % 2 !== 0) {
+      odds.push(number);
+    }
   }
- 
-}
-return (newArray);
+  return odds;
 };
 
 const evenArray = function (arg1) {
-  let newArray = [];
-  for (const arg of arg1){
-    if (arg %2 === 0){
-      newArray.push(arg);
+  const evens = [];
+  for (const number of arg1) {
+    if (number % 2 === 0) {
+      evens.push(number);
     }
-   
   }
-  return (newArray);
+  return evens;
 };
 
 const returnFruits = function (arg1) {
-  let newArray = [];
-  for (const arg of arg1){
-    if (arg === 'apple' || arg === 'orange'){
-      newArray.push(arg);
+  const fruits = [];
+  for (const item of arg1) {
+    if (item === "apple" || item === "orange") {
+      fruits.push(item);
     }
-   
   }
-  return (newArray);
+  return fruits;
 };
