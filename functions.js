@@ -19,7 +19,7 @@ const returnAbcString = function (value) {
 };
 
 const returnSumOfTen = function (arg1, arg2) {
-  return arg1 +arg2;
+  return arg1 + arg2;
 };
 
 const subtraction = function (arg1, arg2) {
@@ -31,7 +31,7 @@ const multiplication = function (arg1, arg2) {
 };
 
 const division = function (arg1, arg2) {
-  return arg1/arg2;
+  return arg1 / arg2;
 };
 
 const returnArray = function (arg1) {
@@ -39,8 +39,7 @@ const returnArray = function (arg1) {
 };
 
 const returnFirstIndex = function (arg1) {
-  const theArray = [1,2,3];
-  return theArray[0];
+  return arg1[0];
 };
 
 const returnSecondIndex = function (arg1) {
@@ -52,7 +51,11 @@ const returnArrayLength = function (arg1) {
 };
 
 const arraySum = function (arg1) {
-  return arg1[0] + arg1[1] + arg1[2];
+  let total = 0;
+  for (const number of arg1) {
+    total += number;
+  }
+  return total;
 };
 
 const arraySubtraction = function (arg1) {
@@ -64,45 +67,51 @@ const arraySubtraction = function (arg1) {
 };
 
 const multiplicationArray = function (arg1) {
-  return arg1[0] * arg1[1] * arg1[2];
-};
-
-const divisionArray = function (arg1) {
-  let answer = arg1[0]/arg1[1]/arg1[2];
-  answer = answer.toFixed(3);
-   answer = Number(answer);
-  return answer;
-};
-
-const oddArray = function (arg1) {
-let newArray = [];
-for (const arg of arg1){
-  if (arg %2 !== 0){
-    newArray.push(arg);
+  let product = 1;
+  for (const number of arg1) {
+    product *= number;
   }
- 
-}
-return (newArray);
+  return product;
+};
+
+// Divide the first number by each of the others in turn, then round to
+// three decimal places (toFixed gives a string, so Number turns it back)
+const divisionArray = function (arg1) {
+  let answer = arg1[0];
+  for (const number of arg1.slice(1)) {
+    answer /= number;
+  }
+  return Number(answer.toFixed(3));
+};
+
+// % 2 is the remainder after dividing by 2: 0 for even numbers.
+// (For negative odd numbers it is -1, so "!== 0" is safer than "=== 1".)
+const oddArray = function (arg1) {
+  const odds = [];
+  for (const number of arg1) {
+    if (number % 2 !== 0) {
+      odds.push(number);
+    }
+  }
+  return odds;
 };
 
 const evenArray = function (arg1) {
-  let newArray = [];
-  for (const arg of arg1){
-    if (arg %2 === 0){
-      newArray.push(arg);
+  const evens = [];
+  for (const number of arg1) {
+    if (number % 2 === 0) {
+      evens.push(number);
     }
-   
   }
-  return (newArray);
+  return evens;
 };
 
 const returnFruits = function (arg1) {
-  let newArray = [];
-  for (const arg of arg1){
-    if (arg === 'apple' || arg === 'orange'){
-      newArray.push(arg);
+  const fruits = [];
+  for (const item of arg1) {
+    if (item === "apple" || item === "orange") {
+      fruits.push(item);
     }
-   
   }
-  return (newArray);
+  return fruits;
 };
